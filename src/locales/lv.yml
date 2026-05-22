@@ -1,0 +1,230 @@
+meta:
+  locale: lv
+
+app:
+  name: Mimik
+  store_title: "Mimik: soli pa solim pamācības, apmācības un ekrānuzņēmumi"
+  description: Automātiski ierakstiet jebkuru pārlūka darbplūsmu soli pa solim pamācībā ar ekrānuzņēmumiem. Lokāli, atvērtā koda, ar jūsu AI atslēgu.
+
+common:
+  loading: Ielādē...
+  cancel: Atcelt
+  save: Saglabāt
+  delete: Dzēst
+  back: Atpakaļ
+  continue: Turpināt
+  skip: Izlaist
+  export: Eksportēt
+  close: Aizvērt
+  undo: Atsaukt
+  star: Atzīmēt
+  unstar: Noņemt atzīmi
+  restore: Atjaunot
+
+sidepanel:
+  connected: Savienots
+  connecting: Savienojas...
+  heroTitle: Ko vēlaties ierakstīt?
+  heroSubtitle: Automātiski ierakstiet jebkuru darbplūsmu
+  startCapture: Sākt ierakstu
+  searchPlaceholder: Meklēt pamācības...
+  recentLabel: Nesen
+
+library:
+  noGuidesTitle: Vēl nav pamācību
+  noGuidesSub: Sāciet ierakstu, lai izveidotu pirmo pamācību
+  noStarredTitle: Nav atzīmētu pamācību
+  noStarredSub: Atzīmējiet pamācību, lai to ātri atrastu
+  trashEmptyTitle: Miskaste ir tukša
+  trashEmptySub: Tīrs un kārtīgs!
+  noMatchingGuides: Nav atbilstošu pamācību
+  moveToTrash: Pārvietot uz miskasti
+  deletePermanently: Neatgriezeniski dzēst
+  openInFullView: Atvērt pilnā skatā
+
+guideme:
+  live: Tiešraide
+  stepOf: "$1. solis no $2"
+  noDescription: Nav apraksta
+  prev: Iepr.
+  next: Nāk.
+  finish: Pabeigt
+  exitTitle: Vai aiziet?
+  exitMessage: Jūsu pamācība tiks apturēta un lapas pārklājums noņemts.
+  stay: Palikt
+  exit: Iziet
+  guideNotFound: Pamācība nav atrasta
+
+guidemeCompletion:
+  title: "Viss izdarīts!"
+  stepsCompleted: "Izpildīts $1 solis."
+  stepsCompletedPlural: "Izpildīti visi $1 soļi."
+  allDone: Gatavs
+  runAgain: Palaist vēlreiz
+
+recording:
+  capturePaused: Ieraksts pauzēts
+  recording: "Ieraksta \xB7 $1 solis"
+  recordingPlural: "Ieraksta \xB7 $1 soļi"
+  readyTitle: Gatavs ierakstam!
+  readySub: Noklikšķiniet uz lapas, lai sāktu
+  finishRecording: Pabeigt ierakstu
+  smartBlur: Viedā aizmiglošana
+  discard: Atmest
+  deleteStep: Dzēst soli
+  justNow: Tikko
+  secondsAgo: "pirms $1s"
+  minutesAgo: "pirms $1m"
+
+settings:
+  title: Iestatījumi
+  aiDescriptions: AI apraksti
+  provider: Pakalpojuma sniedzējs
+  model: Modelis
+  apiKey: API atslēga
+  aiLanguage: Aprakstu valoda
+  saveSettings: Saglabāt iestatījumus
+  saved: Saglabāts
+  smartBlur: Viedā aizmiglošana
+  privacyNotice: Jūsu API atslēga tiek glabāta lokāli un nosūtīta tikai izvēlētajam AI pakalpojuma sniedzējam. Nekādi citi dati neatstāj jūsu pārlūku.
+  bugReport: "Atradāt kļūdu? Ziņojiet par to GitHub"
+  starCtaTitle: "Patīk redzētais?"
+  starCtaMessage: GitHub zvaigznīte palīdz citiem atrast Mimik un motivē mūs!
+  starOnGithub: Atzīmēt ar zvaigzni GitHub
+
+blurPresets:
+  email: E-pasts
+  phoneNumbers: Tālruņa numuri
+  ssn: PK (personas kods)
+  creditCard: Kredītkarte
+  ipAddress: IP adrese
+  macAddress: MAC adrese
+
+fullview:
+  allGuides: Visas pamācības
+  starred: Atzīmētās
+  trash: Miskaste
+  searchPlaceholder: Meklēt pamācības...
+  guideMe: Pamāciet mani
+  untitledGuide: Pamācība bez nosaukuma
+  writingTitle: Raksta nosaukumu no ierakstītajiem soļiem...
+  guideNotFound: "Pamācība nav atrasta."
+  stepCount: "$1 solis"
+  stepCountPlural: "$1 soļi"
+  pageOf: "$1 / $2"
+
+sort:
+  recentFirst: Jaunākās vispirms
+  oldestFirst: Vecākās vispirms
+  alphaAZ: "A — Z"
+  mostSteps: Visvairāk soļu
+  gridView: Režģa skats
+  listView: Saraksta skats
+
+search:
+  startTyping: Sāciet rakstīt, lai atrastu pamācību
+  noMatchingGuides: Nav atbilstošu pamācību
+  noGuidesYet: Vēl nav pamācību
+
+keyboard:
+  navigate: pārvietoties
+  open: atvērt
+  close: aizvērt
+
+confirmDelete:
+  title: "Dzēst pamācību?"
+  message: Pamācība tiks neatgriezeniski dzēsta. Šo darbību nevar atsaukt.
+  confirm: Neatgriezeniski dzēst
+
+editor:
+  backToLibrary: Atpakaļ uz bibliotēku
+  guideMe: Pamāciet mani
+  deleteThisStep: "Dzēst šo soli?"
+  blurSensitiveArea: Aizmiglot sensitīvu apgabalu
+  copyScreenshot: Kopēt ekrānuzņēmumu
+  noScreenshot: Nav ekrānuzņēmuma
+
+emptyGuide:
+  title: Šī pamācība ir tukša
+  subtitle: Sāciet ierakstīt soļus, lai to aizpildītu
+
+blurCanvas:
+  drawInstructions: Zīmējiet taisnstūrus, lai aizmiglotu
+  regionCount: "$1 apgabals"
+  regionCountPlural: "$1 apgabali"
+
+blurPanel:
+  title: Viedā aizmiglošana
+  manualMode: Manuālais režīms
+  selectElements: Izvēlieties elementus aizmiglošanai
+  done: Gatavs
+  doneResume: "Gatavs \xB7 Turpināt ierakstu"
+  resetAll: Atiestatīt visu
+
+exportMenu:
+  html: HTML
+  markdown: Markdown
+  pdf: PDF
+
+onboarding:
+  welcomeBadge: Laipni lūgti
+  welcomeTitle: "Jūs esat veiksmīgi instalējuši Mimik!"
+  welcomeMessage: "Ar dažiem vienkāršiem soļiem jūs būsiet gatavi automātiski ierakstīt pārlūka darbplūsmas un ģenerēt soli pa solim pamācības. Nav nepieciešams konts — viss paliek jūsu pārlūkā."
+  getStarted: Sākt darbu
+  aiStepLabel: 1. solis no 3
+  aiTitle: AI apraksti
+  aiMessage: Pievienojiet savu API atslēgu, lai saņemtu AI ģenerētus soļu aprakstus. Tas nav obligāti un to var mainīt iestatījumos vēlāk.
+  aiGenerated: AI ģenerēts
+  aiGeneratedDescription: AI ģenerēts apraksts
+  blurStepLabel: 2. solis no 3
+  blurTitle: Viedā aizmiglošana
+  blurMessage: Automātiski aizmiglojiet sensitīvu informāciju ekrānuzņēmumos. Izvēlieties, kurus datu veidus noteikt.
+  screenshotPreview: Ekrānuzņēmuma priekšskatījums
+  notEnabled: Nav iespējots
+  categoriesProtected: "$1 kategorijas aizsargātas"
+  pinStepLabel: 3. solis no 3
+  pinTitle: Piespraust Mimik
+  pinMessage: Piespraudiet paplašinājumu rīkjoslai ātrajai piekļuvei. Noklikšķiniet uz puzles ikonas Chrome, tad piespraudiet Mimik.
+  pinStep1Title: Noklikšķiniet uz puzles ikonas
+  pinStep1Sub: Pārlūka rīkjoslas augšējā labajā stūrī
+  pinStep2Title: Atrodiet Mimik
+  pinStep2Sub: Paplašinājumu nolaižamajā sarakstā
+  pinStep3Title: Noklikšķiniet uz piespraudes ikonas
+  pinStep3Sub: Mimik parādīsies jūsu rīkjoslā
+  pinScreenshotAlt: Piespraust Mimik paplašinājumu
+  doneTitle: "Viss gatavs!"
+  doneMessage: "Mimik ir gatavs ierakstīt jūsu darbplūsmas. Noklikšķiniet \"Sākt ierakstu\" paplašinājumā, lai ierakstītu pirmo pamācību."
+  featureAutoCapture: Automātiskais ieraksts
+  featureAIDescriptions: AI apraksti
+  featureSmartBlur: Viedā aizmiglošana
+  openMimik: Atvērt Mimik
+
+steps:
+  pressKey: "Nospiest $1 uz $2"
+  toggleCheckbox: "Pārslēgt $1"
+  selectRadio: "Izvēlēties $1"
+  toggleSwitch: "Pārslēgt $1"
+  clickLink: 'Noklikšķināt uz saites "$1"'
+  click: "Noklikšķināt uz $1"
+  typeIntoField: "Ierakstīt laukā $1 $2"
+  typeInto: "Ierakstīt $1"
+  copyFrom: "Kopēt no $1"
+  pasteInto: "Ielīmēt $1"
+  cutFrom: "Izgriezt no $1"
+  drag: "Vilkt $1"
+  navigate: Pāriet uz lapu
+  defaultAction: "$1 $2"
+
+export:
+  created: Izveidots
+  source: Avots
+  step: Solis
+  steps: Soļi
+  stepLabel: "$1. solis"
+  stepsCount: "$1 soļi"
+  createdLabel: "Izveidots $1"
+  sourceLabel: "Avots: $1"
+
+background:
+  guideOnDomain: "Pamācība par $1"
+  newGuide: Jauna pamācība

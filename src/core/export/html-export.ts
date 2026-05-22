@@ -1,4 +1,5 @@
 import { i18n } from '#imports';
+import { CLICK_SVG_DEFS, clickIndicatorSVG } from '@/core/export/click-indicator';
 import { blobToBase64, escapeHtml, extractDomain, fetchFaviconBase64, formatDate } from '@/core/export/utils';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 
@@ -14,7 +15,19 @@ export async function exportGuideAsHTML(
     let imgHtml = '';
     if (screenshot) {
       const b64 = await blobToBase64(screenshot.blob);
-      imgHtml = `<img src="data:${screenshot.mimeType};base64,${b64}" alt="${i18n.t('export.stepLabel', [String(step.index + 1)])}" style="max-width:100%;border-radius:8px;box-shadow:0 1px 4px rgba(30,27,75,0.06);margin-top:16px;" />`;
+      let clickOverlay = '';
+      if (screenshot.bounds && step.elementMeta) {
+        const dpr = screenshot.pixelRatio || 1;
+        const rect = step.elementMeta.rect;
+        const cxPct = (((rect.x + rect.width / 2) * dpr) / screenshot.width) * 100;
+        const cyPct = (((rect.y + rect.height / 2) * dpr) / screenshot.height) * 100;
+        const radiusPct = Math.max(
+          1.5,
+          ((Math.min(rect.width, rect.height) * dpr) / Math.max(screenshot.width, screenshot.height)) * 25,
+        );
+        clickOverlay = `<svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 100 100" preserveAspectRatio="none">${CLICK_SVG_DEFS}${clickIndicatorSVG(cxPct, cyPct, radiusPct)}</svg>`;
+      }
+      imgHtml = `<div style="position:relative;display:inline-block;max-width:100%;margin-top:16px;"><img src="data:${screenshot.mimeType};base64,${b64}" alt="${i18n.t('export.stepLabel', [String(step.index + 1)])}" style="max-width:100%;border-radius:8px;box-shadow:0 1px 4px rgba(30,27,75,0.06);display:block;" />${clickOverlay}</div>`;
     }
 
     const stepNumber = String(step.index + 1).padStart(2, '0');

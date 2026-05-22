@@ -1,8 +1,17 @@
 import { jsPDF } from 'jspdf';
 import { i18n } from '#imports';
+import poppinsBoldBase64 from '@/core/export/fonts/poppins-bold';
+import poppinsRegularBase64 from '@/core/export/fonts/poppins-regular';
 import { blobToDataUrl, extractDomain, fetchFaviconBase64, formatDate } from '@/core/export/utils';
 import type { Guide, Screenshot, Step } from '@/core/guides/types';
 import { logger } from '@/lib/logger';
+
+function registerPoppins(doc: jsPDF) {
+  doc.addFileToVFS('Poppins-Regular.ttf', poppinsRegularBase64);
+  doc.addFont('Poppins-Regular.ttf', 'Poppins', 'normal');
+  doc.addFileToVFS('Poppins-Bold.ttf', poppinsBoldBase64);
+  doc.addFont('Poppins-Bold.ttf', 'Poppins', 'bold');
+}
 
 export async function exportGuideAsPDF(
   guide: Guide,
@@ -10,6 +19,7 @@ export async function exportGuideAsPDF(
   screenshots: Map<string, Screenshot>,
 ): Promise<Blob> {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  registerPoppins(doc);
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 20;
@@ -22,14 +32,14 @@ export async function exportGuideAsPDF(
 
   const badgeText = i18n.t('export.stepsCount', [String(steps.length)]);
   doc.setFontSize(10);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('Poppins', 'bold');
   const badgeTextWidth = doc.getTextWidth(badgeText);
   const badgePadH = 5;
   const badgeW = badgeTextWidth + badgePadH * 2;
   const badgeH = 7;
 
   doc.setFontSize(22);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('Poppins', 'bold');
   const titleLines = doc.splitTextToSize(guide.title, contentWidth * 0.8);
   const titleBlockH = titleLines.length * 9;
 
@@ -64,7 +74,7 @@ export async function exportGuideAsPDF(
   y += 10;
 
   doc.setFontSize(22);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('Poppins', 'bold');
   doc.setTextColor(30, 27, 75);
   doc.text(titleLines, centerX, y, { align: 'center' });
   y += titleBlockH + 16;
@@ -76,18 +86,18 @@ export async function exportGuideAsPDF(
   let metaX = centerX - metaTotalW / 2;
 
   doc.setFontSize(7);
-  doc.setFont('helvetica', 'bold');
+  doc.setFont('Poppins', 'bold');
   doc.setTextColor(107, 114, 128);
   doc.text(i18n.t('export.created').toUpperCase(), metaX, y);
   doc.setFontSize(12);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont('Poppins', 'normal');
   doc.setTextColor(30, 27, 75);
   doc.text(dateStr, metaX, y + 6);
 
   if (domain) {
     metaX += metaColW + metaGap;
     doc.setFontSize(7);
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('Poppins', 'bold');
     doc.setTextColor(107, 114, 128);
     doc.text(i18n.t('export.source').toUpperCase(), metaX, y);
     const faviconSize = 4;
@@ -101,7 +111,7 @@ export async function exportGuideAsPDF(
       }
     }
     doc.setFontSize(12);
-    doc.setFont('helvetica', 'normal');
+    doc.setFont('Poppins', 'normal');
     doc.setTextColor(79, 70, 229);
     doc.textWithLink(domain, domainTextX, y + 6, { url: `https://${domain}` });
   }
@@ -118,7 +128,7 @@ export async function exportGuideAsPDF(
 
     const descWidth = contentWidth - stepIndent;
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'normal');
+    doc.setFont('Poppins', 'normal');
     const descLines = doc.splitTextToSize(step.description, descWidth);
     const descHeight = descLines.length * 5;
 
@@ -150,12 +160,12 @@ export async function exportGuideAsPDF(
 
     const stepNum = String(step.index + 1).padStart(2, '0');
     doc.setFontSize(12);
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('Poppins', 'bold');
     doc.setTextColor(129, 140, 248);
     doc.text(stepNum, margin, y + 4);
 
     doc.setFontSize(11);
-    doc.setFont('helvetica', 'normal');
+    doc.setFont('Poppins', 'normal');
     doc.setTextColor(30, 27, 75);
     doc.text(descLines, margin + stepIndent, y + 4);
     y += descHeight + 6;
@@ -167,6 +177,37 @@ export async function exportGuideAsPDF(
       }
 
       doc.addImage(imgDataUrl, 'JPEG', margin + stepIndent, y, imgWidth, imgHeight);
+
+      if (screenshot.bounds && step.elementMeta) {
+        const scaleX = imgWidth / screenshot.width;
+        const scaleY = imgHeight / screenshot.height;
+        const dpr = screenshot.pixelRatio || 1;
+        const elRect = step.elementMeta.rect;
+        const clickMmX = margin + stepIndent + (elRect.x + elRect.width / 2) * dpr * scaleX;
+        const clickMmY = y + (elRect.y + elRect.height / 2) * dpr * scaleY;
+        const r = Math.max(2, Math.min(elRect.width, elRect.height) * dpr * Math.min(scaleX, scaleY) * 0.25);
+
+        doc.saveGraphicsState();
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.15 }));
+        doc.setFillColor(239, 68, 68);
+        doc.circle(clickMmX, clickMmY, r * 1.8, 'F');
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.3 }));
+        doc.setFillColor(239, 68, 68);
+        doc.circle(clickMmX, clickMmY, r, 'F');
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.7 }));
+        doc.setFillColor(239, 68, 68);
+        doc.circle(clickMmX, clickMmY, r * 0.35, 'F');
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.4 }));
+        doc.setDrawColor(239, 68, 68);
+        doc.setLineWidth(0.3);
+        doc.circle(clickMmX, clickMmY, r, 'S');
+        doc.restoreGraphicsState();
+      }
+
       y += imgHeight + stepSpacing;
     } else {
       y += stepSpacing;
@@ -178,7 +219,7 @@ export async function exportGuideAsPDF(
   for (let p = 2; p <= totalPages; p++) {
     doc.setPage(p);
     doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
+    doc.setFont('Poppins', 'normal');
     doc.setTextColor(107, 114, 128);
     doc.text(`${p - 1} of ${stepPages}`, pageWidth - margin, pageHeight - margin, { align: 'right' });
   }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { drawClickIndicator, getClickCenter } from '@/core/export/click-indicator';
 import type { Screenshot } from '@/core/guides/types';
 
 interface ZoomScreenshotProps {
@@ -65,6 +66,10 @@ async function renderScreenshot(
   drawRoundedRect(fullCtx, bx, by, bw, bh, 12);
   fullCtx.setLineDash([]);
 
+  const clickPt = getClickCenter(bounds, dpr);
+  const indicatorRadius = Math.max(18, Math.min(bw, bh) * 0.25);
+  drawClickIndicator(fullCtx, clickPt.x, clickPt.y, indicatorRadius);
+
   const fullBlob = await fullCanvas.convertToBlob({ type: 'image/webp', quality: 0.8 });
   const fullUrl = URL.createObjectURL(fullBlob);
 
@@ -105,6 +110,10 @@ async function renderScreenshot(
   cropCtx.setLineDash([8, 5]);
   drawRoundedRect(cropCtx, (bx - cropX) * scaleX, (by - cropY) * scaleY, bw * scaleX, bh * scaleY, 12);
   cropCtx.setLineDash([]);
+
+  const cropClickX = (clickPt.x - cropX) * scaleX;
+  const cropClickY = (clickPt.y - cropY) * scaleY;
+  drawClickIndicator(cropCtx, cropClickX, cropClickY, indicatorRadius * Math.min(scaleX, scaleY));
 
   img.close();
   const croppedBlob = await cropCanvas.convertToBlob({ type: 'image/webp', quality: 0.8 });

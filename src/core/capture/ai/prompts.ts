@@ -31,6 +31,7 @@ export const AI_LANGUAGES = [
   { code: 'es', label: 'Español' },
   { code: 'pt-BR', label: 'Português (Brasil)' },
   { code: 'fr', label: 'Français' },
+  { code: 'lv', label: 'Latviešu' },
 ] as const;
 
 export type AILanguageCode = (typeof AI_LANGUAGES)[number]['code'];
@@ -43,6 +44,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   ja: 'Japanese',
   ko: 'Korean',
   zh: 'Chinese',
+  lv: 'Latvian',
 };
 
 export function getLanguageSuffix(locale: string): string {
