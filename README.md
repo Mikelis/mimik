@@ -2,7 +2,7 @@
 
 <img src="public/mascot.svg" width="140" height="140" alt="Mimik mascot" />
 
-# Mimik
+# Mimik (Latvian support + circle where clicked)
 
 **English** · [Español](./README.es.md) · [Português (BR)](./README.pt-BR.md) · [Français](./README.fr.md)
 
