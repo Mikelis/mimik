@@ -60,14 +60,15 @@ async function renderScreenshot(
   const bw = bounds.width * dpr;
   const bh = bounds.height * dpr;
 
-  fullCtx.strokeStyle = '#4F46E5';
+  fullCtx.strokeStyle = '#007943';
   fullCtx.lineWidth = 3.5;
   fullCtx.setLineDash([8, 5]);
   drawRoundedRect(fullCtx, bx, by, bw, bh, 12);
   fullCtx.setLineDash([]);
 
   const clickPt = getClickCenter(bounds, dpr);
-  const indicatorRadius = Math.max(18, Math.min(bw, bh) * 0.25);
+  const maxRadius = Math.min(imgW, imgH) * 0.05;
+  const indicatorRadius = Math.min(Math.max(16, Math.min(bw, bh) * 0.15), maxRadius);
   drawClickIndicator(fullCtx, clickPt.x, clickPt.y, indicatorRadius);
 
   const fullBlob = await fullCanvas.convertToBlob({ type: 'image/webp', quality: 0.8 });
@@ -105,7 +106,7 @@ async function renderScreenshot(
 
   const scaleX = imgW / visW;
   const scaleY = imgH / visH;
-  cropCtx.strokeStyle = '#4F46E5';
+  cropCtx.strokeStyle = '#007943';
   cropCtx.lineWidth = 3.5;
   cropCtx.setLineDash([8, 5]);
   drawRoundedRect(cropCtx, (bx - cropX) * scaleX, (by - cropY) * scaleY, bw * scaleX, bh * scaleY, 12);
