@@ -8,35 +8,33 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: #fafafc;
-  --color-foreground: #1E1B4B;
+  --color-background: #f8f9fa;
+  --color-foreground: #212529;
   --color-card: #fff;
-  --color-card-foreground: #1E1B4B;
+  --color-card-foreground: #212529;
   --color-popover: #fff;
-  --color-popover-foreground: #1E1B4B;
-  --color-primary: #1E1B4B;
-  --color-primary-foreground: #C7D2FE;
-  --color-secondary: #EEF2FF;
-  --color-secondary-foreground: #1E1B4B;
-  --color-muted: #EEF2FF;
-  --color-muted-foreground: #6B7280;
-  --color-accent: #4F46E5;
-  --color-accent-foreground: #EEF2FF;
-  --color-destructive: #DC2626;
+  --color-popover-foreground: #212529;
+  --color-primary: #007943;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f6f9f4;
+  --color-secondary-foreground: #1f382a;
+  --color-muted: #efefef;
+  --color-muted-foreground: #6d767d;
+  --color-accent: #a8ca01;
+  --color-accent-foreground: #1f382a;
+  --color-destructive: #dc3544;
   --color-destructive-foreground: #fff;
-  --color-border: #C7D2FE;
-  --color-input: #C7D2FE;
-  --color-ring: #4F46E5;
+  --color-border: #dee2e6;
+  --color-input: #dee2e6;
+  --color-ring: #007943;
   --radius: 0.5rem;
 
-  --color-violet: #818CF8;
-  --color-violet-light: #A78BFA;
-  --color-violet-dark: #3730A3;
-  --color-violet-mid: #3730A3;
-  --color-lavender: #C7D2FE;
-  --color-purple: #4F46E5;
-  --color-deep: #1E1B4B;
-  --color-success: #059669;
+  --color-green: #007943;
+  --color-green-light: #a8ca01;
+  --color-green-dark: #1f382a;
+  --color-green-mid: #4b7e5f;
+  --color-deep: #1f382a;
+  --color-success: #4b7e5f;
 }
 
 body {

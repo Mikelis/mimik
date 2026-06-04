@@ -47,23 +47,25 @@ export async function exportGuideAsPDF(
   const totalBlockH = badgeH + 8 + 1.5 + 10 + titleBlockH + 16 + 12;
   let y = (pageHeight - totalBlockH) / 2;
 
-  doc.setFillColor(238, 242, 255);
+  // Badge — light green background, primary green text
+  doc.setFillColor(246, 249, 244);
   doc.roundedRect(centerX - badgeW / 2, y, badgeW, badgeH, 3.5, 3.5, 'F');
   doc.setFontSize(10);
-  doc.setTextColor(79, 70, 229);
+  doc.setTextColor(0, 121, 67);
   doc.text(badgeText, centerX, y + 5, { align: 'center' });
   y += badgeH + 8;
 
+  // Gradient line — dark green → lime green
   const gradX = centerX - gradLineW / 2;
   const gradStops = [
-    [79, 70, 229],
-    [99, 91, 237],
-    [129, 120, 244],
-    [164, 161, 249],
-    [199, 210, 254],
-    [155, 210, 254],
-    [96, 200, 251],
-    [56, 189, 248],
+    [0, 121, 67],
+    [21, 128, 80],
+    [42, 138, 90],
+    [75, 126, 95],
+    [100, 155, 80],
+    [130, 175, 40],
+    [150, 193, 10],
+    [168, 202, 1],
   ] as const;
   const segW = gradLineW / gradStops.length;
   for (let i = 0; i < gradStops.length; i++) {
@@ -73,9 +75,10 @@ export async function exportGuideAsPDF(
   }
   y += 10;
 
+  // Title — dark charcoal
   doc.setFontSize(22);
   doc.setFont('Poppins', 'bold');
-  doc.setTextColor(30, 27, 75);
+  doc.setTextColor(33, 37, 41);
   doc.text(titleLines, centerX, y, { align: 'center' });
   y += titleBlockH + 16;
 
@@ -85,20 +88,21 @@ export async function exportGuideAsPDF(
   const metaTotalW = numCols * metaColW + (numCols - 1) * metaGap;
   let metaX = centerX - metaTotalW / 2;
 
+  // Meta labels — muted green-grey
   doc.setFontSize(7);
   doc.setFont('Poppins', 'bold');
-  doc.setTextColor(107, 114, 128);
+  doc.setTextColor(109, 118, 125);
   doc.text(i18n.t('export.created').toUpperCase(), metaX, y);
   doc.setFontSize(12);
   doc.setFont('Poppins', 'normal');
-  doc.setTextColor(30, 27, 75);
+  doc.setTextColor(33, 37, 41);
   doc.text(dateStr, metaX, y + 6);
 
   if (domain) {
     metaX += metaColW + metaGap;
     doc.setFontSize(7);
     doc.setFont('Poppins', 'bold');
-    doc.setTextColor(107, 114, 128);
+    doc.setTextColor(109, 118, 125);
     doc.text(i18n.t('export.source').toUpperCase(), metaX, y);
     const faviconSize = 4;
     let domainTextX = metaX;
@@ -110,9 +114,10 @@ export async function exportGuideAsPDF(
         domainTextX = metaX;
       }
     }
+    // Domain link — primary green
     doc.setFontSize(12);
     doc.setFont('Poppins', 'normal');
-    doc.setTextColor(79, 70, 229);
+    doc.setTextColor(0, 121, 67);
     doc.textWithLink(domain, domainTextX, y + 6, { url: `https://${domain}` });
   }
 
@@ -153,20 +158,23 @@ export async function exportGuideAsPDF(
       y = margin;
     }
 
-    doc.setDrawColor(199, 210, 254);
+    // Step separator — neutral border
+    doc.setDrawColor(222, 226, 230);
     doc.setLineWidth(0.3);
     doc.line(margin, y, margin + contentWidth, y);
     y += 6;
 
+    // Step number — green-mid
     const stepNum = String(step.index + 1).padStart(2, '0');
     doc.setFontSize(12);
     doc.setFont('Poppins', 'bold');
-    doc.setTextColor(129, 140, 248);
+    doc.setTextColor(75, 126, 95);
     doc.text(stepNum, margin, y + 4);
 
+    // Step description — dark charcoal
     doc.setFontSize(11);
     doc.setFont('Poppins', 'normal');
-    doc.setTextColor(30, 27, 75);
+    doc.setTextColor(33, 37, 41);
     doc.text(descLines, margin + stepIndent, y + 4);
     y += descHeight + 6;
 
@@ -188,21 +196,25 @@ export async function exportGuideAsPDF(
         const r = Math.max(2, Math.min(elRect.width, elRect.height) * dpr * Math.min(scaleX, scaleY) * 0.25);
 
         doc.saveGraphicsState();
+        // Outer glow — lime green
         // @ts-expect-error jsPDF GState constructor
-        doc.setGState(new doc.GState({ opacity: 0.15 }));
-        doc.setFillColor(239, 68, 68);
+        doc.setGState(new doc.GState({ opacity: 0.2 }));
+        doc.setFillColor(168, 202, 1);
         doc.circle(clickMmX, clickMmY, r * 1.8, 'F');
-        // @ts-expect-error jsPDF GState constructor
-        doc.setGState(new doc.GState({ opacity: 0.3 }));
-        doc.setFillColor(239, 68, 68);
-        doc.circle(clickMmX, clickMmY, r, 'F');
-        // @ts-expect-error jsPDF GState constructor
-        doc.setGState(new doc.GState({ opacity: 0.7 }));
-        doc.setFillColor(239, 68, 68);
-        doc.circle(clickMmX, clickMmY, r * 0.35, 'F');
+        // Mid fill — forest green
         // @ts-expect-error jsPDF GState constructor
         doc.setGState(new doc.GState({ opacity: 0.4 }));
-        doc.setDrawColor(239, 68, 68);
+        doc.setFillColor(0, 121, 67);
+        doc.circle(clickMmX, clickMmY, r, 'F');
+        // Inner dot — solid forest green
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.85 }));
+        doc.setFillColor(0, 121, 67);
+        doc.circle(clickMmX, clickMmY, r * 0.35, 'F');
+        // Stroke — lime green
+        // @ts-expect-error jsPDF GState constructor
+        doc.setGState(new doc.GState({ opacity: 0.7 }));
+        doc.setDrawColor(168, 202, 1);
         doc.setLineWidth(0.3);
         doc.circle(clickMmX, clickMmY, r, 'S');
         doc.restoreGraphicsState();
@@ -220,7 +232,7 @@ export async function exportGuideAsPDF(
     doc.setPage(p);
     doc.setFontSize(8);
     doc.setFont('Poppins', 'normal');
-    doc.setTextColor(107, 114, 128);
+    doc.setTextColor(109, 118, 125);
     doc.text(`${p - 1} of ${stepPages}`, pageWidth - margin, pageHeight - margin, { align: 'right' });
   }
 

@@ -1,165 +1,165 @@
 meta:
-  locale: en
+  locale: lv
 
 app:
   name: Mimik
-  store_title: "Mimik: Step-by-Step Guides, Tutorials & Screenshots"
-  description: Auto-capture any browser workflow into a step-by-step guide with screenshots. Local-first, open source, bring your own AI key.
+  store_title: "Mimik: soli pa solim pamācības, apmācības un ekrānuzņēmumi"
+  description: Automātiski ierakstiet jebkuru pārlūka darbplūsmu soli pa solim pamācībā ar ekrānuzņēmumiem. Lokāli, atvērtā koda, ar jūsu AI atslēgu.
 
 common:
-  loading: Loading...
-  cancel: Cancel
-  save: Save
-  delete: Delete
-  back: Back
-  continue: Continue
-  skip: Skip
-  export: Export
-  close: Close
-  undo: Undo
-  star: Star
-  unstar: Unstar
-  restore: Restore
+  loading: Ielādē...
+  cancel: Atcelt
+  save: Saglabāt
+  delete: Dzēst
+  back: Atpakaļ
+  continue: Turpināt
+  skip: Izlaist
+  export: Eksportēt
+  close: Aizvērt
+  undo: Atsaukt
+  star: Atzīmēt
+  unstar: Noņemt atzīmi
+  restore: Atjaunot
 
 sidepanel:
-  connected: Connected
-  connecting: Connecting...
-  heroTitle: What would you like to capture?
-  heroSubtitle: Record any workflow automatically
-  startCapture: Start Capture
-  searchPlaceholder: Search guides...
-  recentLabel: Recent
+  connected: Savienots
+  connecting: Savienojas...
+  heroTitle: Ko vēlaties ierakstīt?
+  heroSubtitle: Automātiski ierakstiet jebkuru darbplūsmu
+  startCapture: Sākt ierakstu
+  searchPlaceholder: Meklēt pamācības...
+  recentLabel: Nesen
 
 library:
-  noGuidesTitle: No guides yet
-  noGuidesSub: Start a capture to create your first guide
-  noStarredTitle: No starred guides
-  noStarredSub: Star a guide to find it quickly
-  trashEmptyTitle: Trash is empty
-  trashEmptySub: Squeaky clean!
-  noMatchingGuides: No matching guides
-  moveToTrash: Move to trash
-  deletePermanently: Delete permanently
-  openInFullView: Open in full view
+  noGuidesTitle: Vēl nav pamācību
+  noGuidesSub: Sāciet ierakstu, lai izveidotu pirmo pamācību
+  noStarredTitle: Nav atzīmētu pamācību
+  noStarredSub: Atzīmējiet pamācību, lai to ātri atrastu
+  trashEmptyTitle: Miskaste ir tukša
+  trashEmptySub: Tīrs un kārtīgs!
+  noMatchingGuides: Nav atbilstošu pamācību
+  moveToTrash: Pārvietot uz miskasti
+  deletePermanently: Neatgriezeniski dzēst
+  openInFullView: Atvērt pilnā skatā
 
 guideme:
-  live: Live
-  stepOf: "Step $1 of $2"
-  noDescription: No description
-  prev: Prev
-  next: Next
-  finish: Finish
-  exitTitle: Heading out?
-  exitMessage: Your walkthrough will stop and the page overlay will be removed.
-  stay: Stay
-  exit: Exit
-  guideNotFound: Guide not found
+  live: Tiešraide
+  stepOf: "$1. solis no $2"
+  noDescription: Nav apraksta
+  prev: Iepr.
+  next: Nāk.
+  finish: Pabeigt
+  exitTitle: Vai aiziet?
+  exitMessage: Jūsu pamācība tiks apturēta un lapas pārklājums noņemts.
+  stay: Palikt
+  exit: Iziet
+  guideNotFound: Pamācība nav atrasta
 
 guidemeCompletion:
-  title: "All done, champ!"
-  stepsCompleted: "All $1 step completed."
-  stepsCompletedPlural: "All $1 steps completed."
-  allDone: All Done
-  runAgain: Run Again
+  title: "Viss izdarīts!"
+  stepsCompleted: "Izpildīts $1 solis."
+  stepsCompletedPlural: "Izpildīti visi $1 soļi."
+  allDone: Gatavs
+  runAgain: Palaist vēlreiz
 
 recording:
-  capturePaused: Capture paused
-  recording: "Recording \xB7 $1 step"
-  recordingPlural: "Recording \xB7 $1 steps"
-  readyTitle: Ready to capture!
-  readySub: Click on the page to start
-  finishRecording: Finish Recording
-  smartBlur: Smart Blur
-  discard: Discard
-  deleteStep: Delete step
-  justNow: Just now
-  secondsAgo: "$1s ago"
-  minutesAgo: "$1m ago"
+  capturePaused: Ieraksts pauzēts
+  recording: "Ieraksta \xB7 $1 solis"
+  recordingPlural: "Ieraksta \xB7 $1 soļi"
+  readyTitle: Gatavs ierakstam!
+  readySub: Noklikšķiniet uz lapas, lai sāktu
+  finishRecording: Pabeigt ierakstu
+  smartBlur: Viedā aizmiglošana
+  discard: Atmest
+  deleteStep: Dzēst soli
+  justNow: Tikko
+  secondsAgo: "pirms $1s"
+  minutesAgo: "pirms $1m"
 
 settings:
-  title: Settings
-  aiDescriptions: AI Descriptions
-  provider: Provider
-  model: Model
-  apiKey: API Key
-  aiLanguage: Description Language
-  saveSettings: Save Settings
-  saved: Saved
-  smartBlur: Smart Blur
-  privacyNotice: Your API key is stored locally and only sent to the selected AI provider. No data leaves your browser otherwise.
-  bugReport: "Found a bug? Report it on GitHub"
-  starCtaTitle: "Like what you see?"
-  starCtaMessage: A GitHub star helps others find Mimik and keeps us motivated!
-  starOnGithub: Star on GitHub
+  title: Iestatījumi
+  aiDescriptions: AI apraksti
+  provider: Pakalpojuma sniedzējs
+  model: Modelis
+  apiKey: API atslēga
+  aiLanguage: Aprakstu valoda
+  saveSettings: Saglabāt iestatījumus
+  saved: Saglabāts
+  smartBlur: Viedā aizmiglošana
+  privacyNotice: Jūsu API atslēga tiek glabāta lokāli un nosūtīta tikai izvēlētajam AI pakalpojuma sniedzējam. Nekādi citi dati neatstāj jūsu pārlūku.
+  bugReport: "Atradāt kļūdu? Ziņojiet par to GitHub"
+  starCtaTitle: "Patīk redzētais?"
+  starCtaMessage: GitHub zvaigznīte palīdz citiem atrast Mimik un motivē mūs!
+  starOnGithub: Atzīmēt ar zvaigzni GitHub
 
 blurPresets:
-  email: Email
-  phoneNumbers: Phone Numbers
-  ssn: SSN
-  creditCard: Credit Card
-  ipAddress: IP Address
-  macAddress: MAC Address
+  email: E-pasts
+  phoneNumbers: Tālruņa numuri
+  ssn: PK (personas kods)
+  creditCard: Kredītkarte
+  ipAddress: IP adrese
+  macAddress: MAC adrese
 
 fullview:
-  allGuides: All Guides
-  starred: Starred
-  trash: Trash
-  searchPlaceholder: Search guides...
-  guideMe: Guide Me
-  untitledGuide: Untitled Guide
-  writingTitle: Writing a title from your captured steps...
-  guideNotFound: "Guide not found."
-  stepCount: "$1 step"
-  stepCountPlural: "$1 steps"
+  allGuides: Visas pamācības
+  starred: Atzīmētās
+  trash: Miskaste
+  searchPlaceholder: Meklēt pamācības...
+  guideMe: Pamāciet mani
+  untitledGuide: Pamācība bez nosaukuma
+  writingTitle: Raksta nosaukumu no ierakstītajiem soļiem...
+  guideNotFound: "Pamācība nav atrasta."
+  stepCount: "$1 solis"
+  stepCountPlural: "$1 soļi"
   pageOf: "$1 / $2"
 
 sort:
-  recentFirst: Recent first
-  oldestFirst: Oldest first
-  alphaAZ: "A \u2014 Z"
-  mostSteps: Most steps
-  gridView: Grid view
-  listView: List view
+  recentFirst: Jaunākās vispirms
+  oldestFirst: Vecākās vispirms
+  alphaAZ: "A — Z"
+  mostSteps: Visvairāk soļu
+  gridView: Režģa skats
+  listView: Saraksta skats
 
 search:
-  startTyping: Start typing to find a guide
-  noMatchingGuides: No matching guides
-  noGuidesYet: No guides yet
+  startTyping: Sāciet rakstīt, lai atrastu pamācību
+  noMatchingGuides: Nav atbilstošu pamācību
+  noGuidesYet: Vēl nav pamācību
 
 keyboard:
-  navigate: navigate
-  open: open
-  close: close
+  navigate: pārvietoties
+  open: atvērt
+  close: aizvērt
 
 confirmDelete:
-  title: "Delete guide?"
-  message: This will permanently delete this guide. This cannot be undone.
-  confirm: Delete permanently
+  title: "Dzēst pamācību?"
+  message: Pamācība tiks neatgriezeniski dzēsta. Šo darbību nevar atsaukt.
+  confirm: Neatgriezeniski dzēst
 
 editor:
-  backToLibrary: Back to library
-  guideMe: Guide Me
-  deleteThisStep: "Delete this step?"
-  blurSensitiveArea: Blur sensitive area
-  copyScreenshot: Copy screenshot
-  noScreenshot: No screenshot
+  backToLibrary: Atpakaļ uz bibliotēku
+  guideMe: Pamāciet mani
+  deleteThisStep: "Dzēst šo soli?"
+  blurSensitiveArea: Aizmiglot sensitīvu apgabalu
+  copyScreenshot: Kopēt ekrānuzņēmumu
+  noScreenshot: Nav ekrānuzņēmuma
 
 emptyGuide:
-  title: This guide is empty
-  subtitle: Wake it up by recording some steps
+  title: Šī pamācība ir tukša
+  subtitle: Sāciet ierakstīt soļus, lai to aizpildītu
 
 blurCanvas:
-  drawInstructions: Draw rectangles to blur
-  regionCount: "$1 region"
-  regionCountPlural: "$1 regions"
+  drawInstructions: Zīmējiet taisnstūrus, lai aizmiglotu
+  regionCount: "$1 apgabals"
+  regionCountPlural: "$1 apgabali"
 
 blurPanel:
-  title: Smart Blur
-  manualMode: Manual Mode
-  selectElements: Select elements to blur
-  done: Done
-  doneResume: "Done \xB7 Resume Recording"
-  resetAll: Reset All
+  title: Viedā aizmiglošana
+  manualMode: Manuālais režīms
+  selectElements: Izvēlieties elementus aizmiglošanai
+  done: Gatavs
+  doneResume: "Gatavs \xB7 Turpināt ierakstu"
+  resetAll: Atiestatīt visu
 
 exportMenu:
   html: HTML
@@ -167,64 +167,64 @@ exportMenu:
   pdf: PDF
 
 onboarding:
-  welcomeBadge: Welcome
-  welcomeTitle: "You've successfully installed Mimik!"
-  welcomeMessage: "With just a few steps, you'll be ready to auto-capture browser workflows and generate step-by-step guides. No account needed \u2014 everything stays in your browser."
-  getStarted: Get started
-  aiStepLabel: Step 1 of 3
-  aiTitle: AI Descriptions
-  aiMessage: Connect your own API key to get AI-generated step descriptions. This is optional and can be changed later in settings.
-  aiGenerated: AI generated
-  aiGeneratedDescription: AI-generated description
-  blurStepLabel: Step 2 of 3
-  blurTitle: Smart Blur
-  blurMessage: Automatically blur sensitive information in screenshots. Choose which patterns to detect.
-  screenshotPreview: Screenshot preview
-  notEnabled: Not enabled
-  categoriesProtected: "$1 categories protected"
-  pinStepLabel: Step 3 of 3
-  pinTitle: Pin Mimik
-  pinMessage: Pin the extension to your toolbar for quick access. Click the puzzle icon in Chrome, then pin Mimik.
-  pinStep1Title: Click the puzzle icon
-  pinStep1Sub: In the top-right of your browser toolbar
-  pinStep2Title: Find Mimik
-  pinStep2Sub: In the extensions dropdown
-  pinStep3Title: Click the pin icon
-  pinStep3Sub: Mimik will appear in your toolbar
-  pinScreenshotAlt: Pin Mimik extension
-  doneTitle: "You're all set!"
-  doneMessage: "Mimik is ready to capture your workflows. Click \"Start Capture\" in the extension to record your first guide."
-  featureAutoCapture: Auto-capture
-  featureAIDescriptions: AI descriptions
-  featureSmartBlur: Smart blur
-  openMimik: Open Mimik
+  welcomeBadge: Laipni lūgti
+  welcomeTitle: "Jūs esat veiksmīgi instalējuši Mimik!"
+  welcomeMessage: "Ar dažiem vienkāršiem soļiem jūs būsiet gatavi automātiski ierakstīt pārlūka darbplūsmas un ģenerēt soli pa solim pamācības. Nav nepieciešams konts — viss paliek jūsu pārlūkā."
+  getStarted: Sākt darbu
+  aiStepLabel: 1. solis no 3
+  aiTitle: AI apraksti
+  aiMessage: Pievienojiet savu API atslēgu, lai saņemtu AI ģenerētus soļu aprakstus. Tas nav obligāti un to var mainīt iestatījumos vēlāk.
+  aiGenerated: AI ģenerēts
+  aiGeneratedDescription: AI ģenerēts apraksts
+  blurStepLabel: 2. solis no 3
+  blurTitle: Viedā aizmiglošana
+  blurMessage: Automātiski aizmiglojiet sensitīvu informāciju ekrānuzņēmumos. Izvēlieties, kurus datu veidus noteikt.
+  screenshotPreview: Ekrānuzņēmuma priekšskatījums
+  notEnabled: Nav iespējots
+  categoriesProtected: "$1 kategorijas aizsargātas"
+  pinStepLabel: 3. solis no 3
+  pinTitle: Piespraust Mimik
+  pinMessage: Piespraudiet paplašinājumu rīkjoslai ātrajai piekļuvei. Noklikšķiniet uz puzles ikonas Chrome, tad piespraudiet Mimik.
+  pinStep1Title: Noklikšķiniet uz puzles ikonas
+  pinStep1Sub: Pārlūka rīkjoslas augšējā labajā stūrī
+  pinStep2Title: Atrodiet Mimik
+  pinStep2Sub: Paplašinājumu nolaižamajā sarakstā
+  pinStep3Title: Noklikšķiniet uz piespraudes ikonas
+  pinStep3Sub: Mimik parādīsies jūsu rīkjoslā
+  pinScreenshotAlt: Piespraust Mimik paplašinājumu
+  doneTitle: "Viss gatavs!"
+  doneMessage: "Mimik ir gatavs ierakstīt jūsu darbplūsmas. Noklikšķiniet \"Sākt ierakstu\" paplašinājumā, lai ierakstītu pirmo pamācību."
+  featureAutoCapture: Automātiskais ieraksts
+  featureAIDescriptions: AI apraksti
+  featureSmartBlur: Viedā aizmiglošana
+  openMimik: Atvērt Mimik
 
 steps:
-  pressKey: "Press $1 on $2"
-  toggleCheckbox: "Toggle $1"
-  selectRadio: "Select $1"
-  toggleSwitch: "Toggle $1"
-  clickLink: 'Click link "$1"'
-  click: "Click $1"
-  typeIntoField: "Type into $1 field $2"
-  typeInto: "Type into $1"
-  copyFrom: "Copy from $1"
-  pasteInto: "Paste into $1"
-  cutFrom: "Cut from $1"
-  drag: "Drag $1"
-  navigate: Navigate to page
+  pressKey: "Nospiest $1 uz $2"
+  toggleCheckbox: "Pārslēgt $1"
+  selectRadio: "Izvēlēties $1"
+  toggleSwitch: "Pārslēgt $1"
+  clickLink: 'Noklikšķināt uz saites "$1"'
+  click: "Noklikšķināt uz $1"
+  typeIntoField: "Ierakstīt laukā $1 $2"
+  typeInto: "Ierakstīt $1"
+  copyFrom: "Kopēt no $1"
+  pasteInto: "Ielīmēt $1"
+  cutFrom: "Izgriezt no $1"
+  drag: "Vilkt $1"
+  navigate: Pāriet uz lapu
   defaultAction: "$1 $2"
 
 export:
-  created: Created
-  source: Source
-  step: Step
-  steps: Steps
-  stepLabel: "Step $1"
-  stepsCount: "$1 steps"
-  createdLabel: "Created $1"
-  sourceLabel: "Source: $1"
+  created: Izveidots
+  source: Avots
+  step: Solis
+  steps: Soļi
+  stepLabel: "$1. solis"
+  stepsCount: "$1 soļi"
+  createdLabel: "Izveidots $1"
+  sourceLabel: "Avots: $1"
 
 background:
-  guideOnDomain: "Guide on $1"
-  newGuide: New Guide
+  guideOnDomain: "Pamācība par $1"
+  newGuide: Jauna pamācība
